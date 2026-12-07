@@ -184,47 +184,38 @@ export function TermuxPage() {
         {/* Step 04 */}
         <article className="rounded-2xl border border-slate-800/90 bg-[#0B111C] p-5 sm:p-7">
           <div className="flex items-start gap-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00E5FF]/40 bg-[#00E5FF]/10 font-mono text-sm font-bold text-[#00E5FF]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 font-mono text-sm font-bold text-emerald-400">
               04
             </span>
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-xl font-extrabold text-white">
-                ضبط رقمك وإعداداتك في 15 ثانية (بدون تعديل ملفات)
+                تشغيل البوت وإدخال رقمك والكود (بضغطة واحدة)
               </h2>
               <p className="mt-2 text-sm text-slate-300">
-                شغّل معالج الإعداد التفاعلي المدمج في أثير:
+                لا تحتاج لتعديل أي ملف! شغّل البوت مباشرة بهذا الأمر:
               </p>
               <div className="mt-4">
-                <CopyBlock label="تشغيل معالج الإعداد السريع" code={INSTALL_COMMANDS.setupWizard} />
+                <CopyBlock label="تشغيل البوت فوراً" code={INSTALL_COMMANDS.runDirect} accent="emerald" />
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-800 bg-[#070B12] p-3.5 text-xs text-slate-300">
-                  <span className="font-bold text-white">1. رقم الأونر:</span> اكتب رقمك بالصيغة الدولية بدون{' '}
+                  <span className="font-bold text-white">1. سيطلب رقم هاتفك:</span> اكتب رقمك مع مفتاح الدولة بدون{' '}
                   <code className="font-mono text-[#00E5FF]">+</code> مثل{' '}
-                  <code className="font-mono text-emerald-400">213555000000</code>
+                  <code className="font-mono text-emerald-400">213555000000</code> (ويُحفظ تلقائياً كأونر للبوت).
                 </div>
                 <div className="rounded-xl border border-slate-800 bg-[#070B12] p-3.5 text-xs text-slate-300">
-                  <span className="font-bold text-white">2. البريفكس:</span> اضغط{' '}
-                  <code className="font-mono text-[#00E5FF]">Enter</code> مباشرة لاعتماد النقطة{' '}
-                  <code className="font-mono text-emerald-400">.</code>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-[#070B12] p-3.5 text-xs text-slate-300">
-                  <span className="font-bold text-white">3. ثيم التيرمنال:</span> اختر رقماً من{' '}
-                  <code className="font-mono text-[#00E5FF]">1</code> إلى{' '}
-                  <code className="font-mono text-[#00E5FF]">5</code> (Cyber / Matrix / Crimson / Gold / Stealth)
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-[#070B12] p-3.5 text-xs text-slate-300">
-                  <span className="font-bold text-white">4. إخفاء اللوق:</span> اكتب{' '}
-                  <code className="font-mono text-emerald-400">y</code> لتقليل الضوضاء وتسريع العرض
+                  <span className="font-bold text-white">2. سيطلب كود من 8 أرقام/أحرف:</span> اكتب أي 8 خانات تختارها مثل{' '}
+                  <code className="font-mono text-emerald-400">12345678</code> أو{' '}
+                  <code className="font-mono text-[#00E5FF]">ATHEER01</code> ثم أدخل الكود في واتساب للربط!
                 </div>
               </div>
 
               <div className="mt-4 rounded-xl border border-slate-800/80 bg-[#070B12] p-3.5">
                 <p className="mb-2 text-xs text-slate-400">
-                  خيار بديل: إذا أردت تعديل ملف الإعدادات يدوياً داخل Termux:
+                  اختياري: لتغيير الثيم أو البريفكس قبل التشغيل يمكنك استخدام المعالج السريع أو تعديل config.js:
                 </p>
-                <CopyBlock code={INSTALL_COMMANDS.nanoConfig} compact />
+                <CopyBlock code={INSTALL_COMMANDS.setupWizard} compact />
               </div>
             </div>
           </div>

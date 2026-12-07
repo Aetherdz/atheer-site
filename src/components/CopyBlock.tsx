@@ -41,7 +41,7 @@ export function CopyBlock({
       : 'border-[#00E5FF]/35 bg-[#00E5FF]/10 text-[#00E5FF] hover:bg-[#00E5FF]/20';
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-800/90 bg-[#05080F] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+    <div className="keep-dark overflow-hidden rounded-xl border border-slate-800/90 bg-[#05080F] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
       {label && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-800/80 bg-[#0B111C]/90 px-3.5 py-2">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">

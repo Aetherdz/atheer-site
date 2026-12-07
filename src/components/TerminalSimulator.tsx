@@ -46,7 +46,7 @@ export function TerminalSimulator() {
     demoCmd === 'health' ? '.فحص' : demoCmd === 'settings' ? '.اعدادات' : '.طلبات فحص';
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-[#05080F] shadow-2xl shadow-black/60">
+    <div className="keep-dark relative overflow-hidden rounded-2xl border border-slate-800/90 bg-[#05080F] shadow-2xl shadow-black/60">
       {/* Subtle accent top hairline */}
       <div
         className="h-[2px] w-full transition-colors duration-300"

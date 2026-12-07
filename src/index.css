@@ -19,6 +19,7 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1, h2, h3, h4 {
@@ -31,22 +32,136 @@
   }
 }
 
-/* Subtle architectural grid overlay — zero neon blur clutter */
+/* Vibrant subtle multi-color architectural atmosphere */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Subtle radial atmosphere behind hero */
 .hero-glow {
-  background: radial-gradient(
-    60% 50% at 50% 0%,
-    rgba(0, 229, 255, 0.08) 0%,
-    rgba(16, 185, 129, 0.03) 45%,
-    rgba(7, 11, 18, 0) 100%
-  );
+  background:
+    radial-gradient(50% 55% at 75% 0%, rgba(0, 229, 255, 0.14) 0%, transparent 70%),
+    radial-gradient(45% 50% at 20% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 70%),
+    radial-gradient(40% 45% at 50% 35%, rgba(16, 185, 129, 0.07) 0%, transparent 75%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT / DAY MODE (html.light) — Clean luminous surfaces, rich vibrant accents
+   Code blocks & terminal preview stay crisp dark obsidian for readability!
+   ═══════════════════════════════════════════════════════════════════════════ */
+html.light,
+html.light body {
+  background-color: #F4F7FB !important;
+  color: #0F172A !important;
+}
+
+html.light .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+}
+
+html.light .hero-glow {
+  background:
+    radial-gradient(55% 55% at 75% 0%, rgba(14, 165, 233, 0.14) 0%, transparent 70%),
+    radial-gradient(45% 50% at 20% 5%, rgba(139, 92, 246, 0.12) 0%, transparent 70%),
+    radial-gradient(45% 45% at 50% 35%, rgba(16, 185, 129, 0.08) 0%, transparent 75%);
+}
+
+/* Main surfaces & containers in Light Mode (excluding .keep-dark code/terminal boxes) */
+html.light .min-h-dvh {
+  background-color: #F4F7FB !important;
+  color: #0F172A !important;
+}
+
+html.light header,
+html.light nav.fixed {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #DCE4F0 !important;
+}
+
+html.light footer {
+  background-color: #EDF2F8 !important;
+  border-color: #D6E0EE !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#0B111C\],
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#0B111C\]\/75,
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#0B111C\]\/70,
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#0B111C\]\/60 {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#070B12\],
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#05080F\] {
+  background-color: #EEF3FA !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).border-slate-800,
+html.light :not(.keep-dark):not(.keep-dark *).border-slate-800\/90,
+html.light :not(.keep-dark):not(.keep-dark *).border-slate-800\/80,
+html.light :not(.keep-dark):not(.keep-dark *).border-slate-700,
+html.light :not(.keep-dark):not(.keep-dark *).border-slate-700\/90 {
+  border-color: #D5E0EE !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #DCE5F2 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-white {
+  color: #0F172A !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-slate-100,
+html.light :not(.keep-dark):not(.keep-dark *).text-slate-200 {
+  color: #1E293B !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-\[\#00E5FF\] {
+  color: #0284C7 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-emerald-400,
+html.light :not(.keep-dark):not(.keep-dark *).text-emerald-300 {
+  color: #059669 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-violet-400 {
+  color: #6D28D9 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-amber-300,
+html.light :not(.keep-dark):not(.keep-dark *).text-amber-400,
+html.light :not(.keep-dark):not(.keep-dark *).text-amber-100 {
+  color: #B45309 !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).text-rose-200,
+html.light :not(.keep-dark):not(.keep-dark *).text-rose-300 {
+  color: #BE123C !important;
+}
+
+html.light :not(.keep-dark):not(.keep-dark *).bg-\[\#00E5FF\] {
+  background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* Keep terminal & code blocks dark in light mode for crisp readability */
+.keep-dark {
+  background-color: #05080F !important;
+  color: #F1F5F9 !important;
 }
 
 /* Terminal scrollbars */

@@ -7,9 +7,11 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Moon,
   Server,
   Shield,
   Smartphone,
+  Sun,
   Terminal,
   X,
 } from 'lucide-react';
@@ -25,8 +27,29 @@ const NAV_ITEMS = [
 
 export function Layout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isLight, setIsLight] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('atheer_theme_mode') === 'light';
+    } catch {
+      return false;
+    }
+  });
   const { pathname } = useLocation();
   const release = useLatestRelease();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isLight) {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    try {
+      localStorage.setItem('atheer_theme_mode', isLight ? 'light' : 'dark');
+    } catch {}
+  }, [isLight]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -82,7 +105,16 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           {/* Desktop Action Buttons */}
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2 md:flex">
+            <button
+              type="button"
+              onClick={() => setIsLight((v) => !v)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-amber-300 transition-colors hover:border-amber-400/50 hover:text-amber-200 cursor-pointer"
+              aria-label={isLight ? 'التبديل للوضع الليلي' : 'التبديل للوضع النهاري'}
+              title={isLight ? 'الوضع الليلي' : 'الوضع النهاري'}
+            >
+              {isLight ? <Moon className="h-4 w-4 text-indigo-600" /> : <Sun className="h-4 w-4" />}
+            </button>
             <a
               href={LINKS.githubRepo}
               target="_blank"
@@ -93,7 +125,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <span>GitHub</span>
             </a>
             <a
-              href={release.zipUrl}
+              href={release.readyZipUrl}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#00E5FF] px-4 text-sm font-bold text-[#05080F] transition-colors hover:bg-[#38EDFF]"
             >
               <Download className="h-4 w-4" />
@@ -101,16 +133,26 @@ export function Layout({ children }: { children: ReactNode }) {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-slate-200 md:hidden cursor-pointer"
-            aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {/* Mobile Controls (Theme Toggle + Menu Button) */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => setIsLight((v) => !v)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-amber-300 cursor-pointer"
+              aria-label={isLight ? 'التبديل للوضع الليلي' : 'التبديل للوضع النهاري'}
+            >
+              {isLight ? <Moon className="h-4 w-4 text-indigo-600" /> : <Sun className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-slate-200 cursor-pointer"
+              aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}

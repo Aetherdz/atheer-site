@@ -38,11 +38,18 @@ export function HostingPage() {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
-            href={release.zipUrl}
+            href={release.readyZipUrl}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#00E5FF] px-4 py-2.5 text-sm font-extrabold text-[#05080F] transition-colors hover:bg-[#3AEBFF]"
           >
             <Download className="h-4 w-4" />
-            <span>تحميل ملف atheer-bot-{release.tag}.zip للرفع المباشر</span>
+            <span>تحميل النسخة الجاهزة بالمكتبات ({release.readySizeMB}MB — بدون npm install)</span>
+          </a>
+          <a
+            href={release.zipUrl}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/12 px-4 py-2.5 text-sm font-bold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+          >
+            <Download className="h-4 w-4" />
+            <span>النسخة الخفيفة ({release.sizeKB}KB)</span>
           </a>
           <a
             href="#config-generator"

@@ -5,17 +5,21 @@ export interface ReleaseInfo {
   tag: string;
   zipUrl: string;
   sizeKB: number;
+  readyZipUrl: string;
+  readySizeMB: string;
   stars: number | null;
 }
 
 const FALLBACK: ReleaseInfo = {
-  tag: 'v2.0.0',
+  tag: 'v2.1.0',
   zipUrl: LINKS.latestZip,
-  sizeKB: 115,
+  sizeKB: 124,
+  readyZipUrl: LINKS.readyZip,
+  readySizeMB: '30.3',
   stars: null,
 };
 
-const CACHE_KEY = 'atheer_gh_release_v1';
+const CACHE_KEY = 'atheer_gh_release_v2';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
 function readCache(): ReleaseInfo | null {
@@ -57,6 +61,8 @@ async function fetchReleaseData(): Promise<ReleaseInfo> {
       let tag: string = FALLBACK.tag;
       let zipUrl: string = FALLBACK.zipUrl;
       let sizeKB: number = FALLBACK.sizeKB;
+      let readyZipUrl: string = FALLBACK.readyZipUrl;
+      let readySizeMB: string = FALLBACK.readySizeMB;
       let stars: number | null = FALLBACK.stars;
 
       if (relRes.ok) {
@@ -64,13 +70,26 @@ async function fetchReleaseData(): Promise<ReleaseInfo> {
         if (typeof rel?.tag_name === 'string' && rel.tag_name.trim()) {
           tag = rel.tag_name.trim();
         }
-        const zipAsset = Array.isArray(rel?.assets)
-          ? rel.assets.find((a: { name?: string }) => typeof a?.name === 'string' && a.name.endsWith('.zip'))
-          : null;
-        if (zipAsset?.browser_download_url) {
-          zipUrl = zipAsset.browser_download_url;
-          if (typeof zipAsset.size === 'number' && zipAsset.size > 0) {
-            sizeKB = Math.max(1, Math.round(zipAsset.size / 1024));
+        const assets: Array<{ name?: string; browser_download_url?: string; size?: number }> =
+          Array.isArray(rel?.assets) ? rel.assets : [];
+
+        const readyAsset = assets.find(
+          (a) => typeof a?.name === 'string' && a.name.endsWith('-ready.zip')
+        );
+        const lightAsset = assets.find(
+          (a) => typeof a?.name === 'string' && a.name.endsWith('.zip') && !a.name.endsWith('-ready.zip')
+        );
+
+        if (lightAsset?.browser_download_url) {
+          zipUrl = lightAsset.browser_download_url;
+          if (typeof lightAsset.size === 'number' && lightAsset.size > 0) {
+            sizeKB = Math.max(1, Math.round(lightAsset.size / 1024));
+          }
+        }
+        if (readyAsset?.browser_download_url) {
+          readyZipUrl = readyAsset.browser_download_url;
+          if (typeof readyAsset.size === 'number' && readyAsset.size > 0) {
+            readySizeMB = (readyAsset.size / (1024 * 1024)).toFixed(1);
           }
         }
       }
@@ -82,7 +101,7 @@ async function fetchReleaseData(): Promise<ReleaseInfo> {
         }
       }
 
-      const result: ReleaseInfo = { tag, zipUrl, sizeKB, stars };
+      const result: ReleaseInfo = { tag, zipUrl, sizeKB, readyZipUrl, readySizeMB, stars };
       writeCache(result);
       return result;
     } catch {

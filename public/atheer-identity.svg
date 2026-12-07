@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A12"/>
+      <stop offset="50%" stop-color="#0B1222"/>
+      <stop offset="100%" stop-color="#090D1A"/>
+    </linearGradient>
+    <radialGradient id="cyanOrb" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldOrb" cx="78%" cy="25%" r="32%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetOrb" cx="22%" cy="76%" r="34%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070B12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldBorder" x1="460" y1="120" x2="740" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5D4"/>
+      <stop offset="45%" stop-color="#00BBF9"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="600" y1="120" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132038" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#070D19" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="quillGrad" x1="530" y1="390" x2="680" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <pattern id="hexGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas & Atmospheric Glows -->
+  <rect width="1200" height="630" rx="28" fill="url(#bgGrad)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#hexGrid)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#cyanOrb)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#emeraldOrb)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#violetOrb)"/>
+
+  <!-- Precision Orbital Defense Rings -->
+  <circle cx="600" cy="295" r="215" stroke="#00E5FF" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="600" cy="295" r="255" stroke="#8B5CF6" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="600" cy="295" r="172" stroke="#10B981" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Orbital Accent Nodes -->
+  <circle cx="386" cy="295" r="5" fill="#00E5FF"/>
+  <circle cx="814" cy="295" r="5" fill="#10B981"/>
+  <circle cx="600" cy="80" r="4.5" fill="#A78BFA"/>
+  <circle cx="780" cy="145" r="4" fill="#FBBF24"/>
+  <circle cx="420" cy="445" r="4" fill="#38BDF8"/>
+
+  <!-- Faceted Obsidian Shield -->
+  <path d="M600 112 L742 164 V288 C742 384 680 448 600 486 C520 448 458 384 458 288 V164 L600 112 Z"
+        fill="url(#shieldFill)" stroke="url(#shieldBorder)" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Inner Shield Facet -->
+  <path d="M600 134 L722 179 V286 C722 370 668 426 600 461 C532 426 478 370 478 286 V179 L600 134 Z"
+        fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Luminous Geometric Quill / Feather Core -->
+  <path d="M674 186 C622 192 574 228 548 286 C538 308 534 334 534 358 L516 392 L530 398 L550 366 C576 364 606 352 630 330 C664 298 678 242 674 186 Z"
+        fill="url(#quillGrad)" fill-opacity="0.92"/>
+  <!-- Feather Spine -->
+  <path d="M524 394 C562 332 612 258 666 196" stroke="#060A12" stroke-width="5" stroke-linecap="round"/>
+  <!-- Stylized Feather Notches -->
+  <path d="M615 248 L644 242" stroke="#060A12" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M588 286 L624 278" stroke="#060A12" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M564 324 L600 318" stroke="#060A12" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Crisp Minimal Brand Signature -->
+  <text x="600" y="544" text-anchor="middle" fill="#F8FAFC" font-family="Cairo, system-ui, sans-serif" font-size="38" font-weight="900" letter-spacing="8">ATHEER</text>
+  <text x="600" y="576" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="4">WHATSAPP GROUP PROTECTION · v2.1</text>
+</svg>

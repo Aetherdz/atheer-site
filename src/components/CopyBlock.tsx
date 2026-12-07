@@ -80,8 +80,8 @@ export function CopyBlock({
       >
         <pre
           dir="ltr"
-          className={`code-scroll flex-1 overflow-x-auto text-left font-mono text-[13px] leading-relaxed text-slate-100 ${
-            multiline ? 'whitespace-pre' : 'whitespace-pre-wrap break-all sm:whitespace-pre'
+          className={`code-scroll flex-1 overflow-x-auto text-left font-mono text-[12.5px] leading-relaxed text-slate-100 sm:text-[13px] ${
+            multiline ? 'whitespace-pre' : 'whitespace-pre'
           }`}
         >
           <code>{code}</code>

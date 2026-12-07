@@ -63,7 +63,61 @@ export function HostingPage() {
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-800/90 bg-[#0B111C]">
+        {/* Mobile Native Stacked Cards (Zero clipping on phones) */}
+        <div className="grid grid-cols-1 gap-3 md:hidden">
+          {HOSTING_PROVIDERS.map((host) => {
+            const selected = host.id === activeHostId;
+            return (
+              <div
+                key={host.id}
+                onClick={() => setActiveHostId(host.id)}
+                className={`cursor-pointer rounded-2xl border p-4 transition-colors ${
+                  selected
+                    ? 'border-[#00E5FF]/50 bg-[#00E5FF]/[0.06]'
+                    : 'border-slate-800/90 bg-[#0B111C]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-base font-extrabold text-white">{host.name}</span>
+                    {host.recommended && (
+                      <span className="rounded-md border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                        موصى به
+                      </span>
+                    )}
+                  </div>
+                  <a
+                    href={host.dashboardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#070B12] px-2.5 py-1 text-xs font-semibold text-[#00E5FF]"
+                  >
+                    <span>فتح</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg border border-slate-800/80 bg-[#070B12] px-2.5 py-1.5">
+                    <span className="block text-[10px] text-slate-500">الذاكرة</span>
+                    <span className="font-mono font-bold text-[#00E5FF]" dir="ltr">{host.ram}</span>
+                  </div>
+                  <div className="rounded-lg border border-slate-800/80 bg-[#070B12] px-2.5 py-1.5">
+                    <span className="block text-[10px] text-slate-500">التجديد</span>
+                    <span className="font-semibold text-slate-200">{host.renewal}</span>
+                  </div>
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>{host.badge}</span>
+                  <span className="font-mono" dir="ltr">{host.storage} · {host.cpu}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Comparison Table */}
+        <div className="hidden overflow-x-auto rounded-2xl border border-slate-800/90 bg-[#0B111C] md:block">
           <table className="w-full min-w-[680px] border-collapse text-right text-sm">
             <thead>
               <tr className="border-b border-slate-800 bg-[#070B12] text-xs font-bold text-slate-400">

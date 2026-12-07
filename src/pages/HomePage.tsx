@@ -7,6 +7,8 @@ import {
   Github,
   Layers,
   Lock,
+  Mail,
+  MessageSquare,
   Radio,
   Server,
   Shield,
@@ -302,12 +304,50 @@ export function HomePage() {
           </Link>
         </div>
 
+        {/* Suggestions, Feedback & Bug Reports Contact Bar */}
+        <div className="mt-5 rounded-2xl border border-slate-800/90 bg-[#0B111C] p-5 sm:p-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <div className="mb-1.5 inline-flex items-center gap-2 font-mono text-[11px] font-semibold text-[#00E5FF]">
+                <MessageSquare className="h-3.5 w-3.5" />
+                <span>// FEEDBACK &amp; SUPPORT</span>
+              </div>
+              <h3 className="font-display text-lg font-extrabold text-white">
+                عندك اقتراح أمر جديد، فكرة تطوير، أو مشكلة؟
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                تواصل مباشرة مع المطوّر لإرسال اقتراحات الأوامر أو الإبلاغ عن أي خطأ لتطوير النسخ القادمة.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
+              <a
+                href={LINKS.contactMailto}
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-3.5 py-2 text-xs font-bold text-[#00E5FF] transition-colors hover:bg-[#00E5FF]/20"
+              >
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="font-mono" dir="ltr">{LINKS.contactEmail}</span>
+              </a>
+
+              <a
+                href={LINKS.contactWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+              >
+                <MessageSquare className="h-4 w-4 shrink-0" />
+                <span className="font-mono" dir="ltr">{LINKS.contactPhoneDisplay}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Bottom Open Source Assurance Bar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/80 bg-[#0B111C]/70 px-6 py-4 text-sm text-slate-300">
-          <div className="flex items-center gap-3">
-            <Shield className="h-5 w-5 shrink-0 text-[#00E5FF]" />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/80 bg-[#0B111C]/70 px-5 py-3.5 text-xs text-slate-300 sm:text-sm">
+          <div className="flex items-center gap-2.5">
+            <Shield className="h-4 w-4 shrink-0 text-[#00E5FF]" />
             <span>
-              الكود مفتوح المصدر بالكامل وقابل للمراجعة — فقط <strong className="text-white">6 مكتبات</strong> رسمية بدون تشفير أو ملفات مخفية.
+              الكود مفتوح المصدر بالكامل وقابل للمراجعة — <strong className="text-white">6 مكتبات</strong> رسمية بدون تشفير أو ملفات مخفية.
             </span>
           </div>
           <div className="flex items-center gap-2 font-mono text-xs text-emerald-400">

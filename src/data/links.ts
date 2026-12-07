@@ -1,8 +1,13 @@
 export const LINKS = {
   githubRepo: 'https://github.com/Aetherdz/atheer-bot',
+  githubIssues: 'https://github.com/Aetherdz/atheer-bot/issues',
   latestZip: 'https://github.com/Aetherdz/atheer-bot/releases/download/v2.0.0/atheer-bot-v2.0.0.zip',
   releasesPage: 'https://github.com/Aetherdz/atheer-bot/releases',
   fdroidTermux: 'https://f-droid.org/packages/com.termux/',
+  contactEmail: 'arthur_exe@proton.me',
+  contactMailto: 'mailto:arthur_exe@proton.me?subject=Atheer%20Bot%20Suggestion%20%2F%20Issue',
+  contactPhoneDisplay: '+213 779 50 27 39',
+  contactWhatsapp: 'https://wa.me/213779502739',
 } as const;
 
 export const INSTALL_COMMANDS = {

@@ -4,7 +4,9 @@ import {
   Download,
   ExternalLink,
   Github,
+  Mail,
   Menu,
+  MessageSquare,
   Server,
   Shield,
   Smartphone,
@@ -172,6 +174,26 @@ export function Layout({ children }: { children: ReactNode }) {
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
                 بوت حماية وإدارة مجموعات واتساب مفتوح المصدر بـ 6 مكتبات خفيفة فقط وسرعة 0ms.
               </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+                <a
+                  href={LINKS.contactMailto}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0B111C] px-2.5 py-1 font-mono text-slate-300 transition-colors hover:border-[#00E5FF]/40 hover:text-[#00E5FF]"
+                  dir="ltr"
+                >
+                  <Mail className="h-3 w-3 text-[#00E5FF]" />
+                  <span>{LINKS.contactEmail}</span>
+                </a>
+                <a
+                  href={LINKS.contactWhatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0B111C] px-2.5 py-1 font-mono text-slate-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+                  dir="ltr"
+                >
+                  <MessageSquare className="h-3 w-3 text-emerald-400" />
+                  <span>{LINKS.contactPhoneDisplay}</span>
+                </a>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-6 text-xs sm:gap-12">

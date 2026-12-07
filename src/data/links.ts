@@ -1,8 +1,8 @@
 export const LINKS = {
   githubRepo: 'https://github.com/Aetherdz/atheer-bot',
   githubIssues: 'https://github.com/Aetherdz/atheer-bot/issues',
-  latestZip: 'https://github.com/Aetherdz/atheer-bot/releases/download/v2.1.0/atheer-bot-v2.1.0.zip',
-  readyZip: 'https://github.com/Aetherdz/atheer-bot/releases/download/v2.1.0/atheer-bot-v2.1.0-ready.zip',
+  latestZip: 'https://github.com/Aetherdz/atheer-bot/releases/download/v2.2.0/atheer-bot-v2.2.0.zip',
+  readyZip: 'https://github.com/Aetherdz/atheer-bot/releases/download/v2.2.0/atheer-bot-v2.2.0-ready.zip',
   installScriptUrl: 'https://atheer-bot.vercel.app/install.sh',
   releasesPage: 'https://github.com/Aetherdz/atheer-bot/releases',
   fdroidTermux: 'https://f-droid.org/packages/com.termux/',

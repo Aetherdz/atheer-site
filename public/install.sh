@@ -2,7 +2,14 @@
 set -e
 
 REPO_URL="https://github.com/Aetherdz/atheer-bot.git"
-READY_ZIP_URL="https://github.com/Aetherdz/atheer-bot/releases/latest/download/atheer-bot-v2.1.0-ready.zip"
+READY_ZIP_URL=$(curl -fsSL "https://api.github.com/repos/Aetherdz/atheer-bot/releases/latest" 2>/dev/null \
+  | grep '"browser_download_url":' \
+  | grep -- '-ready\.zip"' \
+  | sed -E 's/.*"browser_download_url":[[:space:]]*"([^"]+)".*/\1/' \
+  | head -n 1 || true)
+if [ -z "$READY_ZIP_URL" ]; then
+  READY_ZIP_URL="https://github.com/Aetherdz/atheer-bot/releases/download/v2.2.0/atheer-bot-v2.2.0-ready.zip"
+fi
 TARGET_DIR="atheer-bot"
 
 R="\033[0m"

@@ -13,12 +13,14 @@ import {
   Server,
   Shield,
   Smartphone,
+  Star,
   UserCheck,
   Zap,
 } from 'lucide-react';
 import { CopyBlock } from '../components/CopyBlock';
 import { TerminalSimulator } from '../components/TerminalSimulator';
 import { INSTALL_COMMANDS, LINKS } from '../data/links';
+import { useLatestRelease } from '../hooks/useLatestRelease';
 
 const METRICS = [
   {
@@ -92,6 +94,8 @@ const CAPABILITIES = [
 ];
 
 export function HomePage() {
+  const release = useLatestRelease();
+
   return (
     <div className="relative">
       {/* Subtle Top Hero Glow */}
@@ -102,11 +106,20 @@ export function HomePage() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Editorial Copy Column */}
           <div className="lg:col-span-6">
-            <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-[#00E5FF]/30 bg-[#0B111C] px-3.5 py-1.5 text-xs font-semibold text-slate-200">
+            <div className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#00E5FF]/30 bg-[#0B111C] px-3.5 py-1.5 text-xs font-semibold text-slate-200">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span>الإصدار المستقر v2.0.0</span>
+              <span>الإصدار المستقر {release.tag}</span>
               <span className="text-slate-600">//</span>
               <span className="text-[#00E5FF]">مفتوح المصدر</span>
+              {release.stars !== null && (
+                <>
+                  <span className="text-slate-600">//</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-amber-300" dir="ltr">
+                    <Star className="h-3 w-3 fill-amber-300" />
+                    {release.stars}
+                  </span>
+                </>
+              )}
             </div>
 
             <h1 className="font-display text-3xl font-black leading-[1.2] text-white sm:text-4xl lg:text-[46px]">
@@ -123,11 +136,11 @@ export function HomePage() {
             {/* Primary CTA Buttons — crisp symmetric mobile layout */}
             <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center">
               <a
-                href={LINKS.latestZip}
+                href={release.zipUrl}
                 className="col-span-2 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#00E5FF] px-4 py-2.5 text-sm font-extrabold text-[#05080F] transition-colors hover:bg-[#3AEBFF] sm:col-span-1"
               >
                 <Download className="h-4 w-4 shrink-0" />
-                <span>تحميل v2.0.0 (ZIP)</span>
+                <span>تحميل {release.tag} (ZIP · {release.sizeKB}KB)</span>
               </a>
 
               <a

@@ -12,10 +12,11 @@ import {
 } from 'lucide-react';
 import { ConfigGenerator } from '../components/ConfigGenerator';
 import { HOSTING_PROVIDERS, type HostingProvider } from '../data/hosting';
-import { LINKS } from '../data/links';
+import { useLatestRelease } from '../hooks/useLatestRelease';
 
 export function HostingPage() {
   const [activeHostId, setActiveHostId] = useState<HostingProvider['id']>('wispbyte');
+  const release = useLatestRelease();
   const activeHost =
     HOSTING_PROVIDERS.find((h) => h.id === activeHostId) ?? HOSTING_PROVIDERS[0];
 
@@ -37,11 +38,11 @@ export function HostingPage() {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
-            href={LINKS.latestZip}
+            href={release.zipUrl}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#00E5FF] px-4 py-2.5 text-sm font-extrabold text-[#05080F] transition-colors hover:bg-[#3AEBFF]"
           >
             <Download className="h-4 w-4" />
-            <span>تحميل ملف atheer-bot-v2.0.0.zip للرفع المباشر</span>
+            <span>تحميل ملف atheer-bot-{release.tag}.zip للرفع المباشر</span>
           </a>
           <a
             href="#config-generator"

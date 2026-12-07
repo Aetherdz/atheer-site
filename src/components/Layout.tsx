@@ -14,17 +14,19 @@ import {
   X,
 } from 'lucide-react';
 import { LINKS } from '../data/links';
+import { useLatestRelease } from '../hooks/useLatestRelease';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'الرئيسية', icon: Shield, end: true },
-  { to: '/termux', label: 'دليل Termux', icon: Smartphone, end: false },
-  { to: '/hosting', label: 'الاستضافة 24/7', icon: Server, end: false },
-  { to: '/commands', label: 'دليل الأوامر', icon: Terminal, end: false },
+  { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: Shield, end: true },
+  { to: '/termux', label: 'دليل Termux', shortLabel: 'Termux', icon: Smartphone, end: false },
+  { to: '/hosting', label: 'الاستضافة 24/7', shortLabel: 'الاستضافة', icon: Server, end: false },
+  { to: '/commands', label: 'دليل الأوامر', shortLabel: 'الأوامر', icon: Terminal, end: false },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
+  const release = useLatestRelease();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -91,11 +93,11 @@ export function Layout({ children }: { children: ReactNode }) {
               <span>GitHub</span>
             </a>
             <a
-              href={LINKS.latestZip}
+              href={release.zipUrl}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#00E5FF] px-4 text-sm font-bold text-[#05080F] transition-colors hover:bg-[#38EDFF]"
             >
               <Download className="h-4 w-4" />
-              <span>تحميل v2.0.0</span>
+              <span>تحميل {release.tag}</span>
             </a>
           </div>
 
@@ -159,8 +161,8 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Main Page View */}
       <main className="relative z-10 flex-1">{children}</main>
 
-      {/* Compact Proportional Footer (Never takes full screen on mobile) */}
-      <footer className="relative z-10 mt-12 border-t border-slate-800/80 bg-[#05080F] sm:mt-16">
+      {/* Compact Proportional Footer (Extra bottom clearance for mobile bottom bar) */}
+      <footer className="relative z-10 mt-12 border-t border-slate-800/80 bg-[#05080F] pb-16 sm:mt-16 md:pb-0">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="max-w-sm">
@@ -252,11 +254,37 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-4 text-[11px] text-slate-500">
             <p>أثير مفتوح المصدر برخصة MIT</p>
             <p className="font-mono" dir="ltr">
-              Aetherdz/atheer-bot · v2.0.0
+              Aetherdz/atheer-bot · {release.tag}
             </p>
           </div>
         </div>
       </footer>
+
+      {/* Compact Sticky Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="شريط التنقل السريع للجوال"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800/90 bg-[#070B12]/95 backdrop-blur-md md:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-4 px-2 py-1.5">
+          {NAV_ITEMS.map(({ to, shortLabel, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-bold transition-colors ${
+                  isActive
+                    ? 'bg-[#00E5FF]/12 text-[#00E5FF]'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`
+              }
+            >
+              <Icon className="h-4 w-4" />
+              <span>{shortLabel}</span>
+            </NavLink>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

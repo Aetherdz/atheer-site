@@ -193,11 +193,11 @@ export function CommandsPage() {
                 className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0B111C] p-5 transition-colors hover:border-slate-700 hover:bg-[#0E1624]"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0 flex-1">
                       <code
                         dir="rtl"
-                        className="inline-block rounded-lg border border-[#00E5FF]/25 bg-[#05080F] px-3 py-1.5 font-sans text-sm font-bold tracking-normal text-[#00E5FF]"
+                        className="inline-flex min-h-[38px] max-w-full items-center overflow-x-auto rounded-lg border border-[#00E5FF]/25 bg-[#05080F] px-3 py-1.5 font-sans text-sm font-bold tracking-normal text-[#00E5FF]"
                       >
                         {displaySyntax}
                       </code>
@@ -206,7 +206,7 @@ export function CommandsPage() {
                     <button
                       type="button"
                       onClick={() => copyCommand(item)}
-                      className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors cursor-pointer ${
                         isCopied
                           ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
                           : 'border-slate-700 bg-[#070B12] text-slate-300 hover:border-[#00E5FF]/40 hover:text-[#00E5FF]'

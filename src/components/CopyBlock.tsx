@@ -45,53 +45,53 @@ export function CopyBlock({
       {label && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-800/80 bg-[#0B111C]/90 px-3.5 py-2">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <Terminal className="h-3.5 w-3.5 text-[#00E5FF]" />
+            <Terminal className="h-3.5 w-3.5 shrink-0 text-[#00E5FF]" />
             <span>{label}</span>
           </div>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              copied
-                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                : accentBtn
-            }`}
-            aria-label="نسخ الأمر"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3.5 w-3.5" />
-                <span>تم النسخ</span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" />
-                <span>نسخ</span>
-              </>
-            )}
-          </button>
+          {multiline && (
+            <button
+              type="button"
+              onClick={handleCopy}
+              className={`inline-flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                copied
+                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                  : accentBtn
+              }`}
+              aria-label="نسخ الأمر"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  <span>تم النسخ</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>نسخ</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
       )}
 
       <div
-        className={`flex items-stretch justify-between gap-2 ${
-          compact ? 'px-3 py-2.5' : 'px-4 py-3.5'
+        className={`flex items-center justify-between gap-3 ${
+          compact ? 'px-3 py-2.5' : 'px-3.5 py-3'
         }`}
       >
         <pre
           dir="ltr"
-          className={`code-scroll flex-1 overflow-x-auto text-left font-mono text-[12.5px] leading-relaxed text-slate-100 sm:text-[13px] ${
-            multiline ? 'whitespace-pre' : 'whitespace-pre'
-          }`}
+          className="code-scroll min-w-0 flex-1 overflow-x-auto whitespace-pre text-left font-mono text-[12.5px] leading-relaxed text-slate-100 sm:text-[13px]"
         >
           <code>{code}</code>
         </pre>
 
-        {!label && (
+        {!multiline && (
           <button
             type="button"
             onClick={handleCopy}
-            className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 self-center rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors cursor-pointer ${
               copied
                 ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
                 : accentBtn
@@ -101,7 +101,7 @@ export function CopyBlock({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                <span>تم النسخ</span>
+                <span>تم</span>
               </>
             ) : (
               <>

@@ -111,7 +111,7 @@ export function HomePage() {
               <span>الإصدار المستقر {release.tag}</span>
               <span className="text-slate-600">//</span>
               <span className="text-[#00E5FF]">مفتوح المصدر</span>
-              {release.stars !== null && (
+              {release.stars !== null && release.stars > 0 && (
                 <>
                   <span className="text-slate-600">//</span>
                   <span className="inline-flex items-center gap-1 font-mono text-amber-300" dir="ltr">

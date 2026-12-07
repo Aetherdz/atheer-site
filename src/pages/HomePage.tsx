@@ -39,8 +39,8 @@ const METRICS = [
     sub: 'يعمل بسلاسة تامة حتى على 256MB RAM',
   },
   {
-    value: '43',
-    label: 'أمراً مدمجاً + حارس دائم',
+    value: '54',
+    label: 'أمراً مدمجاً + أزرار تفاعلية',
     sub: 'حماية خلفية مستمرة بدون Rate Limit',
   },
 ];
@@ -157,7 +157,7 @@ export function HomePage() {
                 to="/commands"
                 className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-[#0B111C]/60 px-3.5 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
               >
-                <span>الأوامر (43)</span>
+                <span>الأوامر (54)</span>
                 <ArrowLeft className="h-4 w-4 shrink-0" />
               </Link>
             </div>

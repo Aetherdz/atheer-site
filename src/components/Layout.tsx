@@ -4,6 +4,7 @@ import {
   Download,
   ExternalLink,
   Github,
+  Globe,
   Mail,
   Menu,
   MessageSquare,
@@ -15,15 +16,9 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
+import { useLang } from '../contexts/LangContext';
 import { LINKS } from '../data/links';
 import { useLatestRelease } from '../hooks/useLatestRelease';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'الرئيسية', shortLabel: 'الرئيسية', icon: Shield, end: true },
-  { to: '/termux', label: 'دليل Termux', shortLabel: 'Termux', icon: Smartphone, end: false },
-  { to: '/hosting', label: 'الاستضافة 24/7', shortLabel: 'الاستضافة', icon: Server, end: false },
-  { to: '/commands', label: 'دليل الأوامر', shortLabel: 'الأوامر', icon: Terminal, end: false },
-];
 
 export function Layout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -36,6 +31,14 @@ export function Layout({ children }: { children: ReactNode }) {
   });
   const { pathname } = useLocation();
   const release = useLatestRelease();
+  const { lang, toggleLang, t } = useLang();
+
+  const NAV_ITEMS = [
+    { to: '/', label: t('الرئيسية', 'Home'), shortLabel: t('الرئيسية', 'Home'), icon: Shield, end: true },
+    { to: '/termux', label: t('دليل Termux', 'Termux Guide'), shortLabel: 'Termux', icon: Smartphone, end: false },
+    { to: '/hosting', label: t('الاستضافة 24/7', 'Free Hosting'), shortLabel: t('الاستضافة', 'Hosting'), icon: Server, end: false },
+    { to: '/commands', label: t('دليل الأوامر', 'Commands'), shortLabel: t('الأوامر', 'Commands'), icon: Terminal, end: false },
+  ];
 
   useEffect(() => {
     const root = document.documentElement;
@@ -58,34 +61,28 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex min-h-dvh flex-col bg-[#070B12] text-slate-100">
-      {/* Subtle Architectural Grid Background */}
       <div className="bg-grid-pattern pointer-events-none fixed inset-0 opacity-60" aria-hidden="true" />
 
       {/* Header / Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B12]/88 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          {/* Brand Wordmark */}
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+          {/* Clean Brand Wordmark (No Version Number Next to Atheer) */}
           <Link to="/" className="group flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00E5FF]/35 bg-[#0B111C] text-[#00E5FF] transition-colors group-hover:border-[#00E5FF]/70">
               <Shield className="h-5 w-5" />
             </div>
             <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-display text-lg font-black tracking-tight text-white">
-                  أثير
-                </span>
-                <span className="rounded border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#00E5FF]">
-                  v2.0
-                </span>
-              </div>
+              <span className="font-display text-lg font-black tracking-tight text-white">
+                {t('أثير', 'Atheer')}
+              </span>
               <span className="text-[11px] text-slate-400">
-                بوت حماية مجموعات واتساب
+                {t('بوت حماية مجموعات واتساب', 'WhatsApp Group Protection Bot')}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 md:flex" aria-label="التنقل الرئيسي">
+          <nav className="hidden items-center gap-1 md:flex" aria-label={t('التنقل الرئيسي', 'Main navigation')}>
             {NAV_ITEMS.map(({ to, label, end }) => (
               <NavLink
                 key={to}
@@ -104,17 +101,29 @@ export function Layout({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          {/* Desktop Action Buttons */}
+          {/* Desktop Action Controls (Lang Switch + Theme Switch + GitHub + Download) */}
           <div className="hidden items-center gap-2 md:flex">
             <button
               type="button"
+              onClick={toggleLang}
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-800 bg-[#0B111C] px-3 font-mono text-xs font-bold text-slate-200 transition-colors hover:border-[#00E5FF]/50 hover:text-[#00E5FF] cursor-pointer"
+              aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل للعربية'}
+              title={lang === 'ar' ? 'English' : 'العربية'}
+            >
+              <Globe className="h-3.5 w-3.5 text-[#00E5FF]" />
+              <span>{lang === 'ar' ? 'EN' : 'AR'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setIsLight((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-amber-300 transition-colors hover:border-amber-400/50 hover:text-amber-200 cursor-pointer"
-              aria-label={isLight ? 'التبديل للوضع الليلي' : 'التبديل للوضع النهاري'}
-              title={isLight ? 'الوضع الليلي' : 'الوضع النهاري'}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-amber-300 transition-colors hover:border-amber-400/50 cursor-pointer"
+              aria-label={isLight ? t('الوضع الليلي', 'Dark Mode') : t('الوضع النهاري', 'Light Mode')}
+              title={isLight ? t('الوضع الليلي', 'Dark Mode') : t('الوضع النهاري', 'Light Mode')}
             >
               {isLight ? <Moon className="h-4 w-4 text-indigo-600" /> : <Sun className="h-4 w-4" />}
             </button>
+
             <a
               href={LINKS.githubRepo}
               target="_blank"
@@ -129,17 +138,26 @@ export function Layout({ children }: { children: ReactNode }) {
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#00E5FF] px-4 text-sm font-bold text-[#05080F] transition-colors hover:bg-[#38EDFF]"
             >
               <Download className="h-4 w-4" />
-              <span>تحميل {release.tag}</span>
+              <span>{t('تحميل البوت', 'Download')}</span>
             </a>
           </div>
 
-          {/* Mobile Controls (Theme Toggle + Menu Button) */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile Controls (Lang + Theme + Drawer) */}
+          <div className="flex items-center gap-1.5 md:hidden">
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-800 bg-[#0B111C] px-2.5 font-mono text-xs font-bold text-slate-200 cursor-pointer"
+              aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل للعربية'}
+            >
+              <Globe className="h-3.5 w-3.5 text-[#00E5FF]" />
+              <span>{lang === 'ar' ? 'EN' : 'AR'}</span>
+            </button>
             <button
               type="button"
               onClick={() => setIsLight((v) => !v)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-amber-300 cursor-pointer"
-              aria-label={isLight ? 'التبديل للوضع الليلي' : 'التبديل للوضع النهاري'}
+              aria-label={isLight ? t('الوضع الليلي', 'Dark Mode') : t('الوضع النهاري', 'Light Mode')}
             >
               {isLight ? <Moon className="h-4 w-4 text-indigo-600" /> : <Sun className="h-4 w-4" />}
             </button>
@@ -147,7 +165,7 @@ export function Layout({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-[#0B111C] text-slate-200 cursor-pointer"
-              aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-label={mobileOpen ? t('إغلاق القائمة', 'Close menu') : t('فتح القائمة', 'Open menu')}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -158,14 +176,14 @@ export function Layout({ children }: { children: ReactNode }) {
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div className="border-t border-slate-800/80 bg-[#0B111C] px-4 py-4 md:hidden">
-            <nav className="flex flex-col gap-1.5" aria-label="التنقل على الهاتف">
+            <nav className="flex flex-col gap-1.5" aria-label={t('التنقل على الهاتف', 'Mobile navigation')}>
               {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={end}
                   className={({ isActive }) =>
-                    `flex min-h-[46px] items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-colors ${
+                    `flex min-h-[44px] items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-colors ${
                       isActive
                         ? 'border border-[#00E5FF]/30 bg-[#00E5FF]/12 text-[#00E5FF]'
                         : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
@@ -180,11 +198,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
             <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-800 pt-4">
               <a
-                href={LINKS.latestZip}
+                href={release.readyZipUrl}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#00E5FF] px-3 text-sm font-bold text-[#05080F]"
               >
                 <Download className="h-4 w-4" />
-                <span>تحميل ZIP</span>
+                <span>{t('تحميل جاهز', 'Ready ZIP')}</span>
               </a>
               <a
                 href={LINKS.githubRepo}
@@ -200,23 +218,27 @@ export function Layout({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      {/* Main Page View */}
       <main className="relative z-10 flex-1">{children}</main>
 
-      {/* Compact Proportional Footer (Extra bottom clearance for mobile bottom bar) */}
+      {/* Compact Proportional Footer */}
       <footer className="relative z-10 mt-12 border-t border-slate-800/80 bg-[#05080F] pb-16 sm:mt-16 md:pb-0">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div className="max-w-sm">
               <div className="flex items-center gap-2">
                 <Shield className="h-4 w-4 text-[#00E5FF]" />
-                <span className="font-display text-base font-black text-white">أثير v2.0</span>
+                <span className="font-display text-base font-black text-white">
+                  {t('أثير', 'Atheer')}
+                </span>
                 <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
                   OPEN SOURCE
                 </span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                بوت حماية وإدارة مجموعات واتساب مفتوح المصدر بـ 6 مكتبات خفيفة فقط وسرعة 0ms.
+                {t(
+                  'بوت حماية وإدارة مجموعات واتساب مفتوح المصدر، خفيف وسريع وبأزرار تفاعلية سهلة.',
+                  'Open-source, lightweight, high-speed WhatsApp group protection bot with interactive buttons.'
+                )}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
                 <a
@@ -242,7 +264,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
             <div className="grid grid-cols-2 gap-6 text-xs sm:gap-12">
               <div>
-                <h3 className="font-bold text-slate-200">الأقسام</h3>
+                <h3 className="font-bold text-slate-200">{t('الأقسام', 'Sections')}</h3>
                 <ul className="mt-2 space-y-1.5 text-slate-400">
                   {NAV_ITEMS.map((item) => (
                     <li key={item.to}>
@@ -255,7 +277,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
 
               <div>
-                <h3 className="font-bold text-slate-200">الروابط</h3>
+                <h3 className="font-bold text-slate-200">{t('الروابط', 'Links')}</h3>
                 <ul className="mt-2 space-y-1.5 text-slate-400">
                   <li>
                     <a
@@ -270,10 +292,10 @@ export function Layout({ children }: { children: ReactNode }) {
                   </li>
                   <li>
                     <a
-                      href={LINKS.latestZip}
+                      href={release.readyZipUrl}
                       className="inline-flex items-center gap-1 transition-colors hover:text-[#00E5FF]"
                     >
-                      <span>تحميل v2.0.0</span>
+                      <span>{t('النسخة الجاهزة', 'Ready ZIP')}</span>
                       <Download className="h-3 w-3" />
                     </a>
                   </li>
@@ -284,7 +306,7 @@ export function Layout({ children }: { children: ReactNode }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 transition-colors hover:text-[#00E5FF]"
                     >
-                      <span>الإصدارات</span>
+                      <span>{t('الإصدارات', 'Releases')}</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </li>
@@ -294,9 +316,9 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-4 text-[11px] text-slate-500">
-            <p>أثير مفتوح المصدر برخصة MIT</p>
+            <p>{t('أثير مفتوح المصدر برخصة MIT', 'Atheer — Open Source under MIT License')}</p>
             <p className="font-mono" dir="ltr">
-              Aetherdz/atheer-bot · {release.tag}
+              Aetherdz/atheer-bot
             </p>
           </div>
         </div>
@@ -304,7 +326,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Compact Sticky Mobile Bottom Navigation Bar */}
       <nav
-        aria-label="شريط التنقل السريع للجوال"
+        aria-label={t('شريط التنقل السريع للجوال', 'Mobile quick navigation')}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-800/90 bg-[#070B12]/95 backdrop-blur-md md:hidden"
       >
         <div className="mx-auto grid max-w-md grid-cols-4 px-2 py-1.5">

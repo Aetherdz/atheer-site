@@ -8,6 +8,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { ASCII_LOGO_LINES, TERMINAL_THEMES, type TerminalTheme } from '../data/themes';
+import { useLang } from '../contexts/LangContext';
 
 type PreviewMode = 'terminal' | 'whatsapp';
 type DemoCmd = 'health' | 'settings' | 'requests';
@@ -25,6 +26,7 @@ export function TerminalSimulator() {
   const [demoCmd, setDemoCmd] = useState<DemoCmd>('health');
   const [progress, setProgress] = useState<number>(28);
   const [replayKey, setReplayKey] = useState<number>(0);
+  const { t } = useLang();
 
   const theme = TERMINAL_THEMES.find((t) => t.id === activeId) ?? TERMINAL_THEMES[0];
   const { boxChars } = theme;
@@ -76,7 +78,7 @@ export function TerminalSimulator() {
             }`}
           >
             <Terminal className="h-3.5 w-3.5" />
-            <span>التيرمنال</span>
+            <span>{t('التيرمنال', 'Terminal')}</span>
           </button>
 
           <button
@@ -91,7 +93,7 @@ export function TerminalSimulator() {
             }`}
           >
             <MessageSquare className="h-3.5 w-3.5" />
-            <span>معاينة واتساب</span>
+            <span>{t('معاينة واتساب', 'WhatsApp Preview')}</span>
           </button>
         </div>
 
@@ -259,7 +261,7 @@ export function TerminalSimulator() {
           </div>
 
           <div className="flex items-center justify-between border-t border-slate-800/80 bg-[#0B111C]/80 px-4 py-2 text-xs text-slate-400">
-            <span>جرّب التبديل بين ثيمات التيرمنال الخمسة الحقيقية أو معاينة واتساب</span>
+            <span>{t('جرّب التبديل بين ثيمات التيرمنال الخمسة أو معاينة واتساب', 'Try switching the 5 terminal themes or live WhatsApp preview')}</span>
             <span className="font-mono text-[11px] text-slate-500" dir="ltr">
               themes/1..5
             </span>

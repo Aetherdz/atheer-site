@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Terminal } from 'lucide-react';
+import { useLang } from '../contexts/LangContext';
 
 interface CopyBlockProps {
   code: string;
@@ -17,6 +18,7 @@ export function CopyBlock({
   accent = 'cyan',
 }: CopyBlockProps) {
   const [copied, setCopied] = useState(false);
+  const { t } = useLang();
 
   const handleCopy = async () => {
     try {
@@ -62,12 +64,12 @@ export function CopyBlock({
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5" />
-                  <span>تم النسخ</span>
+                  <span>{t('تم النسخ', 'Copied')}</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  <span>نسخ</span>
+                  <span>{t('نسخ', 'Copy')}</span>
                 </>
               )}
             </button>
@@ -101,12 +103,12 @@ export function CopyBlock({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                <span>تم</span>
+                <span>{t('تم', 'Done')}</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                <span>نسخ</span>
+                <span>{t('نسخ', 'Copy')}</span>
               </>
             )}
           </button>

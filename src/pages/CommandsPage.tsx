@@ -18,6 +18,7 @@ import {
   type BotCommand,
   type CommandCategory,
 } from '../data/commands';
+import { useLang } from '../contexts/LangContext';
 
 const CATEGORY_ICONS: Record<CommandCategory, typeof Shield> = {
   all: Layers,
@@ -28,19 +29,18 @@ const CATEGORY_ICONS: Record<CommandCategory, typeof Shield> = {
   games: Gamepad2,
 };
 
-const CATEGORY_LABELS: Record<Exclude<CommandCategory, 'all'>, string> = {
-  shield: 'الحماية',
-  system: 'النظام',
-  group: 'المجموعة',
-  media: 'الوسائط',
-  games: 'الألعاب',
-};
-
 export function CommandsPage() {
+  const { isEn, t } = useLang();
   const [activeCategory, setActiveCategory] = useState<CommandCategory>('all');
   const [query, setQuery] = useState('');
   const [prefix, setPrefix] = useState('.');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const categoryLabel = (id: CommandCategory) => {
+    const cat = COMMAND_CATEGORIES.find((c) => c.id === id);
+    if (!cat) return id;
+    return isEn ? cat.labelEn : cat.label;
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -52,6 +52,7 @@ export function CommandsPage() {
         item.cmd,
         item.syntax,
         item.description,
+        item.descriptionEn,
         ...(item.aliases ?? []),
       ]
         .join(' ')
@@ -87,14 +88,16 @@ export function CommandsPage() {
       <header className="mb-8 border-b border-slate-800/80 pb-8">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-3 py-1 text-xs font-semibold text-[#00E5FF]">
           <Terminal className="h-3.5 w-3.5" />
-          <span>مستكشف الأوامر التفاعلي — Atheer v2.0</span>
+          <span>{t('مستكشف الأوامر التفاعلي', 'Interactive Command Explorer')}</span>
         </div>
         <h1 className="font-display text-3xl font-black text-white sm:text-4xl">
-          دليل أوامر بوت أثير الكامل
+          {t('دليل أوامر أثير الكامل', 'Complete Atheer Command Guide')}
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-          ابحث بالعربية أو بالإنجليزية، صفِّ حسب القسم، وانسخ أي أمر مباشرة بضغطة واحدة.
-          يشمل النظام <strong className="text-white">43 أمراً ومرادفاً مدمجاً</strong> بالإضافة إلى المحركات التلقائية في الخلفية.
+          {t(
+            `ابحث بالعربية أو الإنجليزية، صفِّ حسب القسم، وانسخ أي أمر مباشرة بضغطة واحدة. يشمل النظام ${BOT_COMMANDS.length} أمراً ومرادفاً مدمجاً بالإضافة إلى المحركات التلقائية في الخلفية.`,
+            `Search in Arabic or English, filter by section, and copy any command with one tap. The system includes ${BOT_COMMANDS.length} commands and built-in aliases plus the automatic background engines.`
+          )}
         </p>
       </header>
 
@@ -106,14 +109,19 @@ export function CommandsPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="ابحث عن أمر مثل: طلبات، طرد_بوت، اعدادات، روابط، فحص..."
+            placeholder={t(
+              'ابحث عن أمر مثل: طلبات، طرد_بوت، اعدادات، روابط، فحص...',
+              'Search a command like: طلبات, طرد_بوت, اعدادات, روابط, فحص...'
+            )}
             className="min-h-[46px] w-full rounded-xl border border-slate-800 bg-[#0B111C] pr-10 pl-4 text-sm text-white placeholder:text-slate-500 focus:border-[#00E5FF] focus:outline-none"
           />
         </div>
 
         {/* Live Prefix Preview Switcher */}
         <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-[#0B111C] px-3 py-1.5">
-          <span className="text-xs font-semibold text-slate-400">البريفكس:</span>
+          <span className="text-xs font-semibold text-slate-400">
+            {t('البريفكس:', 'Prefix:')}
+          </span>
           {['.', '!', '#'].map((p) => (
             <button
               key={p}
@@ -135,7 +143,7 @@ export function CommandsPage() {
       <div
         className="mb-7 flex flex-wrap items-center gap-2"
         role="tablist"
-        aria-label="تصنيفات الأوامر"
+        aria-label={t('تصنيفات الأوامر', 'Command categories')}
       >
         {COMMAND_CATEGORIES.map((cat) => {
           const Icon = CATEGORY_ICONS[cat.id];
@@ -159,7 +167,7 @@ export function CommandsPage() {
               }`}
             >
               <Icon className="h-4 w-4" />
-              <span>{cat.label}</span>
+              <span>{categoryLabel(cat.id)}</span>
               <span
                 className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] ${
                   isActive ? 'bg-[#00E5FF]/20 text-[#00E5FF]' : 'bg-slate-800 text-slate-400'
@@ -175,9 +183,14 @@ export function CommandsPage() {
       {/* Commands Grid */}
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-slate-800 bg-[#0B111C] p-10 text-center">
-          <p className="font-display text-lg font-bold text-white">لا توجد نتائج مطابقة للبحث</p>
+          <p className="font-display text-lg font-bold text-white">
+            {t('لا توجد نتائج مطابقة للبحث', 'No matching results')}
+          </p>
           <p className="mt-1 text-sm text-slate-400">
-            جرّب كلمة أخرى مثل &quot;طلبات&quot; أو &quot;اعدادات&quot; أو امسح مربع البحث.
+            {t(
+              'جرّب كلمة أخرى مثل «طلبات» أو «اعدادات» أو امسح مربع البحث.',
+              'Try another keyword such as «طلبات» or «اعدادات», or clear the search box.'
+            )}
           </p>
         </div>
       ) : (
@@ -186,6 +199,7 @@ export function CommandsPage() {
             const isCopied = copiedId === item.id;
             const displaySyntax =
               item.id === 'anti-contact-engine' ? item.syntax : `${prefix}${item.syntax}`;
+            const description = isEn ? item.descriptionEn : item.description;
 
             return (
               <article
@@ -211,27 +225,27 @@ export function CommandsPage() {
                           ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
                           : 'border-slate-700 bg-[#070B12] text-slate-300 hover:border-[#00E5FF]/40 hover:text-[#00E5FF]'
                       }`}
-                      aria-label={`نسخ الأمر ${item.cmd}`}
+                      aria-label={`${t('نسخ الأمر', 'Copy command')} ${item.cmd}`}
                     >
                       {isCopied ? (
                         <>
                           <Check className="h-3.5 w-3.5" />
-                          <span>نُسخ</span>
+                          <span>{t('نُسخ', 'Copied')}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>نسخ</span>
+                          <span>{t('نسخ', 'Copy')}</span>
                         </>
                       )}
                     </button>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{item.description}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">{description}</p>
 
                   {item.aliases && item.aliases.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-                      <span className="text-slate-500">مرادفات:</span>
+                      <span className="text-slate-500">{t('مرادفات:', 'Aliases:')}</span>
                       {item.aliases.map((alias) => (
                         <code
                           key={alias}
@@ -256,13 +270,15 @@ export function CommandsPage() {
                       }`}
                     >
                       <Lock className="h-3 w-3" />
-                      <span>{item.permission === 'elite' ? 'نخبة' : 'للجميع'}</span>
+                      <span>{item.permission === 'elite' ? t('نخبة', 'Elite') : t('للجميع', 'Everyone')}</span>
                     </span>
                     <span className="rounded-md border border-slate-800 bg-[#070B12] px-2 py-0.5 text-slate-400">
-                      {CATEGORY_LABELS[item.category]}
+                      {categoryLabel(item.category)}
                     </span>
                   </div>
-                  <span className="text-slate-500">النطاق: {item.scope}</span>
+                  <span className="text-slate-500">
+                    {t('النطاق:', 'Scope:')} {item.scope === 'مجموعات' ? t('مجموعات', 'Groups') : t('الكل', 'All')}
+                  </span>
                 </div>
               </article>
             );

@@ -337,7 +337,7 @@ export function TermuxPage() {
               <li>
                 1. حمّل ملف{' '}
                 <a href={LINKS.latestZip} className="font-mono text-[#00E5FF] underline underline-offset-4">
-                  atheer-bot-v2.0.0.zip
+                  atheer-bot-v2.4.0.zip
                 </a>{' '}
                 وفك ضغطه في المجلد <code className="font-mono text-white">Download/atheer-bot</code> عبر MT Manager.
               </li>

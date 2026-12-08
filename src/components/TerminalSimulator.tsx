@@ -8,6 +8,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { ASCII_LOGO_LINES, TERMINAL_THEMES, type TerminalTheme } from '../data/themes';
+import { BOT_COMMANDS } from '../data/commands';
 import { useLang } from '../contexts/LangContext';
 
 type PreviewMode = 'terminal' | 'whatsapp';
@@ -254,7 +255,7 @@ export function TerminalSimulator() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Activity className="h-3.5 w-3.5" style={{ color: theme.accent }} />
-                  <span>43 commands loaded</span>
+                  <span>{BOT_COMMANDS.length} commands loaded</span>
                 </span>
               </div>
             </div>
@@ -317,7 +318,7 @@ export function TerminalSimulator() {
                           صد 429: <span className="font-mono text-emerald-400" dir="ltr">0 errors</span>
                         </div>
                         <div className="rounded-md bg-[#0A111D] px-2.5 py-1">
-                          الأوامر: <span className="font-mono text-white" dir="ltr">43</span>
+                          الأوامر: <span className="font-mono text-white" dir="ltr">{BOT_COMMANDS.length}</span>
                         </div>
                       </div>
                     )}

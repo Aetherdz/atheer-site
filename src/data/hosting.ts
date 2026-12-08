@@ -43,7 +43,7 @@ export const HOSTING_PROVIDERS: HostingProvider[] = [
       {
         title: 'رفع ملف بوت أثير (ZIP) وفك ضغطه',
         detail:
-          'افتح تبويب Files داخل اللوحة ← اضغط Upload وارفع ملف atheer-bot-v2.0.0.zip ← اضغط النقاط الثلاث بجانبه واختر Unarchive، وتأكد أن index.js و package.json داخل المجلد الرئيسي (/home/container).',
+          'افتح تبويب Files داخل اللوحة ← اضغط Upload وارفع ملف atheer-bot-v2.4.0.zip ← اضغط النقاط الثلاث بجانبه واختر Unarchive، وتأكد أن index.js و package.json داخل المجلد الرئيسي (/home/container).',
       },
       {
         title: 'ضبط رقمك بدون تعقيد (طريقتان)',
@@ -90,7 +90,7 @@ export const HOSTING_PROVIDERS: HostingProvider[] = [
           'أنشئ حساباً مجانياً على sillydev.co.uk ثم أنشئ سيرفر Node.js جديد بالمواصفات المجانية (256MB RAM / 512MB تخزين).',
       },
       {
-        title: 'رفع حزمة atheer-bot-v2.0.0.zip',
+        title: 'رفع حزمة atheer-bot-v2.4.0.zip',
         detail:
           'اذهب إلى Files ← Upload ← ارفع ملف ZIP الرسمي ثم اضغط Unarchive لتظهر ملفات المشروع مباشرة في المجلد الرئيسي.',
       },
@@ -135,7 +135,7 @@ export const HOSTING_PROVIDERS: HostingProvider[] = [
       {
         title: 'رفع البوت عبر ZIP أو GitHub مباشرة',
         detail:
-          'من تبويب Files ارفع atheer-bot-v2.0.0.zip واضغط Unarchive وانقل المحتوى إلى /home/container — أو من تبويب Startup ضع رابط المستودع https://github.com/Aetherdz/atheer-bot ليسحبه تلقائياً.',
+          'من تبويب Files ارفع atheer-bot-v2.4.0.zip واضغط Unarchive وانقل المحتوى إلى /home/container — أو من تبويب Startup ضع رابط المستودع https://github.com/Aetherdz/atheer-bot ليسحبه تلقائياً.',
       },
       {
         title: 'ضبط رقمك (متغيرات البيئة أو config.js)',
@@ -183,7 +183,7 @@ export const HOSTING_PROVIDERS: HostingProvider[] = [
       {
         title: 'رفع ملف ZIP وفك الضغط',
         detail:
-          'من قسم Files ارفع ملف atheer-bot-v2.0.0.zip واضغط Unarchive في المسار الرئيسي للسيرفر.',
+          'من قسم Files ارفع ملف atheer-bot-v2.4.0.zip واضغط Unarchive في المسار الرئيسي للسيرفر.',
       },
       {
         title: 'تخصيص رقم الأونر',

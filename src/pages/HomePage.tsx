@@ -19,6 +19,7 @@ import { CopyBlock } from '../components/CopyBlock';
 import { SuggestionBox } from '../components/SuggestionBox';
 import { TerminalSimulator } from '../components/TerminalSimulator';
 import { useLang } from '../contexts/LangContext';
+import { BOT_COMMANDS } from '../data/commands';
 import { INSTALL_COMMANDS, LINKS } from '../data/links';
 import { useLatestRelease } from '../hooks/useLatestRelease';
 
@@ -41,7 +42,7 @@ export function HomePage() {
       color: 'text-emerald-400',
     },
     {
-      value: '54',
+      value: String(BOT_COMMANDS.length),
       label: t('أمراً مع أزرار تفاعلية', 'Commands & Interactive Buttons'),
       sub: t('تحكم بضغطة زر من داخل واتساب بدون حفظ أوامر', 'Tap-to-toggle settings right inside WhatsApp'),
       color: 'text-violet-400',
@@ -75,8 +76,8 @@ export function HomePage() {
       borderHover: 'hover:border-emerald-500/45',
       wide: true,
       description: t(
-        'يقبل تلقائياً من ليس لديه جهاز مرتبط، ويرفض أو يطرد أي عضو يربط بوت بعد دخوله القروب مع استثناء كامل ودائم للمشرفين.',
-        'Auto-approves clean requests with no linked device, and rejects or kicks non-admins who link a bot after joining while always exempting admins.'
+        'يقبل تلقائياً الطلبات النظيفة التي لا تملك جهازاً مرتبطاً، ويراقب كل من ينضم بصمت لمدة 12 ساعة عبر .راقب للتحقق من ربط البوتات والأجهزة، مع استثناء كامل ودائم للمشرفين.',
+        'Auto-approves clean requests with no linked device and silently watches every new join for 12 hours via .راقب to check for linked bots and devices, always exempting admins.'
       ),
     },
     {
@@ -271,7 +272,7 @@ export function HomePage() {
                 to="/commands"
                 className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-violet-500/40 bg-violet-500/12 px-4 py-2 text-xs font-bold text-violet-300 transition-colors hover:bg-violet-500/20"
               >
-                <span>{t('تصفح جميع الأوامر (54)', 'Browse All 54 Commands')}</span>
+                <span>{t(`تصفح جميع الأوامر (${BOT_COMMANDS.length})`, `Browse All ${BOT_COMMANDS.length} Commands`)}</span>
                 <ArrowIcon className="h-4 w-4" />
               </Link>
               <a

@@ -28,7 +28,7 @@ export function ConfigGenerator() {
   const configJsContent = useMemo(() => {
     return `let prefix = process.env.BOT_PREFIX || '${cleanPrefix.replace(/'/g, "\\'")}';
 
-// إعدادات أثير الأساسية (Atheer Config v2.0)
+// إعدادات أثير الأساسية (Atheer Config)
 // تم توليده عبر موقع أثير الرسمي — جاهز للصق في accounts/atheer/core/config.js
 const config = {
     botName: 'Atheer',

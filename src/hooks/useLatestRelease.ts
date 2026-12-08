@@ -11,7 +11,7 @@ export interface ReleaseInfo {
 }
 
 const FALLBACK: ReleaseInfo = {
-  tag: 'v2.2.0',
+  tag: 'v2.4.0',
   zipUrl: LINKS.latestZip,
   sizeKB: 124,
   readyZipUrl: LINKS.readyZip,

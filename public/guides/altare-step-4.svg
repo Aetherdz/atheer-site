@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Ubuntu terminal installing Node 22, the Atheer bot and a tmux session that keeps the bot online">
+  <defs>
+    <linearGradient id="s4-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1320"/>
+      <stop offset="1" stop-color="#070B12"/>
+    </linearGradient>
+    <radialGradient id="s4-glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s4-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="s4-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0v26" fill="none" stroke="#1B2637" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+    <clipPath id="s4-clip"><rect width="800" height="500" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#s4-clip)">
+    <rect width="800" height="500" fill="url(#s4-bg)"/>
+    <rect width="800" height="500" fill="url(#s4-grid)" opacity="0.5"/>
+    <rect width="800" height="500" fill="url(#s4-glow)"/>
+
+    <path d="M0 56H800" stroke="#1B2637"/>
+    <circle cx="34" cy="30" r="4.5" fill="#1E293B"/>
+    <circle cx="52" cy="30" r="4.5" fill="#1E293B"/>
+    <circle cx="70" cy="30" r="4.5" fill="#1E293B"/>
+    <text x="92" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5B6B80">ROOT@SANDBOX / UBUNTU 24.04</text>
+    <rect x="676" y="20" width="94" height="20" rx="10" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.35"/>
+    <circle cx="689" cy="30" r="2.6" fill="#34D399"/>
+    <text x="731" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#6EE7B7">24/7</text>
+
+    <text x="40" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="3" fill="#0891B2">STEP 04</text>
+    <rect x="112" y="82" width="648" height="1" fill="#16202F"/>
+    <text x="760" y="86" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.6" fill="#3F4E63">NODE 22 + TMUX</text>
+
+    <!-- terminal -->
+    <rect x="40" y="104" width="720" height="360" rx="16" fill="#05080F" stroke="#1B2637"/>
+    <path d="M40 134h720" stroke="#1B2637"/>
+    <circle cx="58" cy="119" r="3.6" fill="#1E293B"/>
+    <circle cx="72" cy="119" r="3.6" fill="#1E293B"/>
+    <circle cx="86" cy="119" r="3.6" fill="#1E293B"/>
+    <text x="102" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.4" fill="#5B6B80">root@sandbox: ~</text>
+    <text x="744" y="123" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#3F4E63">SSH</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2">
+      <!-- node 22 -->
+      <text x="58" y="160" fill="#00E5FF">root@sandbox:~#</text>
+      <text x="158" y="160" fill="#E6EDF7">apt update &amp;&amp; apt install -y curl unzip ca-certificates tmux \</text>
+      <text x="158" y="179" fill="#E6EDF7">    &amp;&amp; curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \</text>
+      <text x="158" y="198" fill="#E6EDF7">    &amp;&amp; apt install -y nodejs</text>
+      <text x="58" y="217" fill="#4E6076">Setting up nodejs (22.11.0-1nodesource1) ...</text>
+
+      <text x="58" y="240" fill="#00E5FF">root@sandbox:~#</text>
+      <text x="158" y="240" fill="#E6EDF7">node -v</text>
+      <text x="215" y="240" fill="#34D399">v22.11.0</text>
+
+      <!-- install atheer -->
+      <text x="58" y="264" fill="#00E5FF">root@sandbox:~#</text>
+      <text x="158" y="264" fill="#E6EDF7">curl -fsSL https://atheer-bot.vercel.app/install.sh | bash</text>
+
+      <rect x="158" y="276" width="200" height="9" rx="4.5" fill="#101C2E"/>
+      <rect x="158" y="276" width="200" height="9" rx="4.5" fill="url(#s4-bar)"/>
+      <text x="368" y="285" fill="#34D399">100%</text>
+      <text x="404" y="285" fill="#6EE7B7">Modules Ready!</text>
+
+      <!-- tmux -->
+      <text x="58" y="312" fill="#00E5FF">root@sandbox:~#</text>
+      <text x="158" y="312" fill="#E6EDF7">tmux new -s atheer</text>
+    </g>
+
+    <!-- pairing panel -->
+    <rect x="58" y="322" width="424" height="72" rx="10" fill="#071018" stroke="#00E5FF" stroke-opacity="0.22"/>
+    <text x="74" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="2" fill="#00E5FF">ATHEER PAIRING</text>
+    <text x="74" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" letter-spacing="1.2" fill="#4E6076">PHONE</text>
+    <text x="112" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#C3CFE0">+213 5XX XXX XXX</text>
+    <text x="74" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" letter-spacing="1.2" fill="#4E6076">CODE</text>
+    <text x="112" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#6EE7B7">ATHEER01</text>
+    <text x="466" y="380" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#5B6B80">waiting for WhatsApp...</text>
+
+    <!-- detach bar -->
+    <rect x="58" y="404" width="684" height="42" rx="9" fill="#0B111C" stroke="#1B2637"/>
+    <rect x="72" y="413" width="66" height="23" rx="5" fill="#111C2E" stroke="#2A3B52"/>
+    <text x="105" y="429" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#C3CFE0">Ctrl + B</text>
+    <text x="148" y="429" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#5B6B80">then</text>
+    <rect x="176" y="413" width="26" height="23" rx="5" fill="#111C2E" stroke="#2A3B52"/>
+    <text x="189" y="429" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#C3CFE0">D</text>
+    <text x="216" y="429" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9" fill="#34D399">detached - the bot keeps running 24/7</text>
+    <text x="730" y="429" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#3F4E63">tmux</text>
+
+    <text x="400" y="484" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="2" fill="#4C5E76">NODE 22  >  ATHEER INSTALL  >  TMUX 24/7</text>
+  </g>
+  <rect x="0.5" y="0.5" width="799" height="499" rx="20" fill="none" stroke="#1B2637"/>
+</svg>

@@ -292,7 +292,7 @@ export function TerminalSimulator() {
                 {demoCmd === 'health' && (
                   <div className="my-3 space-y-2">
                     <div className="font-bold text-white">
-                      ◈ ↷ {progress < 100 ? 'فحص نظام أثير.' : 'نتيجة فحص النظام.'}
+                      // {progress < 100 ? 'فحص نظام أثير.' : 'نتيجة فحص النظام.'}
                     </div>
 
                     <div
@@ -327,7 +327,7 @@ export function TerminalSimulator() {
 
                 {demoCmd === 'settings' && (
                   <div className="my-3 space-y-1.5 text-[12px]">
-                    <div className="mb-2 font-bold text-white">◈ ↷ لوحة تحكم أثير.</div>
+                    <div className="mb-2 font-bold text-white">// لوحة تحكم أثير.</div>
                     <div className="text-slate-200">
                       <code className="rounded bg-[#070B12] px-1.5 py-0.5 font-mono text-[#00E5FF]">1</code> ▸ <strong>الحماية</strong> — الطلبات، طرد البوتات، الروابط، جهات الاتصال
                     </div>
@@ -345,7 +345,7 @@ export function TerminalSimulator() {
 
                 {demoCmd === 'requests' && (
                   <div className="my-3 space-y-2 text-[12px]">
-                    <div className="font-bold text-white">◈ ↷ نتيجة فحص الطلبات المعلقة (14).</div>
+                    <div className="font-bold text-white">// نتيجة فحص الطلبات المعلقة (14).</div>
                     <div
                       dir="ltr"
                       className="rounded-lg border border-slate-800/90 bg-[#080E18] px-3 py-1.5 text-left font-mono text-xs font-bold text-emerald-400"

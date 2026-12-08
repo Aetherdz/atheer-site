@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Altare.gg create app panel with Ubuntu 24.04 selected, a root password field and the generated SSH command">
+  <defs>
+    <linearGradient id="s2-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1320"/>
+      <stop offset="1" stop-color="#070B12"/>
+    </linearGradient>
+    <radialGradient id="s2-glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s2-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s2-btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3AEBFF"/>
+      <stop offset="1" stop-color="#00CFE8"/>
+    </linearGradient>
+    <pattern id="s2-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0v26" fill="none" stroke="#1B2637" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+    <clipPath id="s2-clip"><rect width="800" height="500" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#s2-clip)">
+    <rect width="800" height="500" fill="url(#s2-bg)"/>
+    <rect width="800" height="500" fill="url(#s2-grid)" opacity="0.5"/>
+    <rect width="800" height="500" fill="url(#s2-glow)"/>
+
+    <path d="M0 56H800" stroke="#1B2637"/>
+    <circle cx="34" cy="30" r="4.5" fill="#1E293B"/>
+    <circle cx="52" cy="30" r="4.5" fill="#1E293B"/>
+    <circle cx="70" cy="30" r="4.5" fill="#1E293B"/>
+    <text x="92" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5B6B80">ALTARE.GG / APPS / NEW</text>
+    <rect x="676" y="20" width="94" height="20" rx="10" fill="#0F1725" stroke="#1E2A3D"/>
+    <text x="723" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#4E6076">SANDBOX</text>
+
+    <text x="40" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="3" fill="#0891B2">STEP 02</text>
+    <rect x="112" y="82" width="648" height="1" fill="#16202F"/>
+    <text x="760" y="86" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.6" fill="#3F4E63">CREATE APP</text>
+
+    <!-- LEFT: form -->
+    <rect x="40" y="104" width="430" height="360" rx="16" fill="#0B111C" stroke="#1B2637"/>
+    <rect x="40" y="104" width="430" height="110" rx="16" fill="url(#s2-sheen)"/>
+
+    <text x="64" y="132" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#E6EDF7">Create app</text>
+    <text x="64" y="149" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" fill="#7C8CA1">Name it, pick an image, set a root password</text>
+
+    <text x="64" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.6" fill="#5B6B80">NAME</text>
+    <rect x="64" y="182" width="382" height="34" rx="9" fill="#05080F" stroke="#24314A"/>
+    <text x="78" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF7">sandbox</text>
+    <rect x="128" y="193" width="1.5" height="13" fill="#00E5FF"/>
+    <text x="432" y="204" text-anchor="end" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="8.5" fill="#4E6076">lowercase, no spaces</text>
+
+    <text x="64" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.6" fill="#5B6B80">IMAGE</text>
+
+    <!-- selected image -->
+    <rect x="64" y="248" width="382" height="60" rx="12" fill="#00E5FF" fill-opacity="0.07" stroke="#00E5FF" stroke-opacity="0.55"/>
+    <circle cx="86" cy="278" r="8" fill="none" stroke="#00E5FF" stroke-width="2"/>
+    <circle cx="86" cy="278" r="3.4" fill="#00E5FF"/>
+    <text x="104" y="275" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Ubuntu 24.04 LTS</text>
+    <text x="104" y="291" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" fill="#7FA3B8">Recommended - long-term support</text>
+    <circle cx="418" cy="278" r="9" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.55"/>
+    <path d="M414 278l2.8 2.8 5-5.6" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- other image -->
+    <rect x="64" y="316" width="382" height="48" rx="12" fill="#070B12" stroke="#1B2637"/>
+    <circle cx="86" cy="340" r="8" fill="none" stroke="#2A3B52" stroke-width="2"/>
+    <text x="104" y="337" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#C3CFE0">Debian 12</text>
+    <text x="104" y="352" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9" fill="#5B6B80">Stable and minimal</text>
+
+    <text x="64" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.6" fill="#5B6B80">ROOT PASSWORD</text>
+    <rect x="64" y="394" width="382" height="42" rx="10" fill="#05080F" stroke="#24314A"/>
+    <circle cx="86" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="99" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="112" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="125" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="138" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="151" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="164" cy="415" r="3.3" fill="#9FB0C7"/>
+    <circle cx="177" cy="415" r="3.3" fill="#9FB0C7"/>
+    <text x="392" y="419" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1.2" fill="#34D399">STRONG</text>
+    <ellipse cx="422" cy="415" rx="6.5" ry="4" fill="none" stroke="#5B6B80" stroke-width="1.2"/>
+    <circle cx="422" cy="415" r="1.8" fill="#5B6B80"/>
+
+    <!-- RIGHT: access panel -->
+    <rect x="490" y="104" width="270" height="360" rx="16" fill="#0B111C" stroke="#1B2637"/>
+    <rect x="490" y="104" width="270" height="110" rx="16" fill="url(#s2-sheen)"/>
+
+    <text x="514" y="132" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#E6EDF7">Access</text>
+    <rect x="686" y="120" width="50" height="18" rx="9" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.4"/>
+    <circle cx="698" cy="129" r="2.6" fill="#34D399"/>
+    <text x="726" y="132" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#6EE7B7">RUNNING</text>
+
+    <text x="514" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.6" fill="#5B6B80">SSH COMMAND</text>
+    <rect x="514" y="168" width="222" height="78" rx="10" fill="#05080F" stroke="#1B2637"/>
+    <rect x="670" y="174" width="54" height="20" rx="6" fill="#0F1725" stroke="#24314A"/>
+    <text x="697" y="188" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1" fill="#9FB0C7">COPY</text>
+    <text x="528" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#E6EDF7">ssh root@sg-4f2c</text>
+    <text x="528" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#E6EDF7">  .altare.global</text>
+    <text x="528" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#00E5FF">  -p 25505</text>
+
+    <rect x="514" y="258" width="222" height="44" rx="11" fill="url(#s2-btn)"/>
+    <rect x="528" y="272" width="16" height="14" rx="3" fill="none" stroke="#05080F" stroke-width="1.6"/>
+    <path d="M532 276l3 3-3 3M538 282h3" fill="none" stroke="#05080F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="285" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="700" fill="#05080F">Open console</text>
+
+    <rect x="514" y="318" width="222" height="1" fill="#1B2637"/>
+    <circle cx="518" cy="334" r="3.4" fill="#34D399"/>
+    <text x="530" y="337" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" fill="#9FB0C7">Ready in about 40 seconds</text>
+
+    <text x="514" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1.4" fill="#4E6076">SSH PORT</text>
+    <text x="514" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#C3CFE0">25505</text>
+    <text x="640" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1.4" fill="#4E6076">REGION</text>
+    <text x="640" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#C3CFE0">Singapore</text>
+
+    <text x="514" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1.4" fill="#4E6076">DISK</text>
+    <text x="514" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#C3CFE0">15 GiB</text>
+    <text x="640" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" letter-spacing="1.4" fill="#4E6076">MEMORY</text>
+    <text x="640" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#C3CFE0">4 GiB</text>
+
+    <text x="514" y="442" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="8.5" fill="#5B6B80">Save this command - Step 3 uses it.</text>
+
+    <text x="400" y="484" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="2" fill="#4C5E76">UBUNTU 24.04  >  ROOT PASSWORD  >  SSH READY</text>
+  </g>
+  <rect x="0.5" y="0.5" width="799" height="499" rx="20" fill="none" stroke="#1B2637"/>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Altare.gg sign-in card with Google and a linked Discord account badge">
+  <defs>
+    <linearGradient id="s1-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1320"/>
+      <stop offset="1" stop-color="#070B12"/>
+    </linearGradient>
+    <radialGradient id="s1-glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s1-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="s1-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0v26" fill="none" stroke="#1B2637" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+    <clipPath id="s1-clip"><rect width="800" height="500" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#s1-clip)">
+    <rect width="800" height="500" fill="url(#s1-bg)"/>
+    <rect width="800" height="500" fill="url(#s1-grid)" opacity="0.5"/>
+    <rect width="800" height="500" fill="url(#s1-glow)"/>
+
+    <!-- window chrome -->
+    <path d="M0 56H800" stroke="#1B2637" stroke-width="1"/>
+    <circle cx="34" cy="30" r="4.5" fill="#1E293B"/>
+    <circle cx="52" cy="30" r="4.5" fill="#1E293B"/>
+    <circle cx="70" cy="30" r="4.5" fill="#1E293B"/>
+    <text x="92" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5B6B80">ALTARE.GG / SIGN IN</text>
+    <rect x="690" y="20" width="80" height="20" rx="10" fill="#0F1725" stroke="#1E2A3D"/>
+    <text x="730" y="34" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.4" fill="#4E6076">FREE TIER</text>
+
+    <!-- section label -->
+    <text x="40" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="3" fill="#0891B2">STEP 01</text>
+    <rect x="112" y="82" width="648" height="1" fill="#16202F"/>
+    <text x="760" y="86" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.6" fill="#3F4E63">ACCOUNT</text>
+
+    <!-- LEFT: sign in card -->
+    <rect x="40" y="104" width="330" height="356" rx="16" fill="#0B111C" stroke="#1B2637"/>
+    <rect x="40" y="104" width="330" height="120" rx="16" fill="url(#s1-sheen)"/>
+
+    <rect x="64" y="128" width="30" height="30" rx="9" fill="#0F1725" stroke="#00E5FF" stroke-opacity="0.35"/>
+    <path d="M73 149l6-13 6 13M75.6 144.4h6.8" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="104" y="141" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#E6EDF7">altare.gg</text>
+    <text x="104" y="155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.4" fill="#5B6B80">CLOUD SERVERS</text>
+
+    <text x="64" y="198" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#E6EDF7">Sign in to Altare</text>
+    <text x="64" y="216" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" fill="#7C8CA1">One free sandbox per account</text>
+
+    <!-- Google button -->
+    <rect x="64" y="232" width="282" height="44" rx="11" fill="#0F1725" stroke="#2A3B52"/>
+    <circle cx="88" cy="254" r="8.6" fill="#F8FAFC"/>
+    <path d="M92.24 249.76A6 6 0 0 1 92.24 258.24" fill="none" stroke="#4285F4" stroke-width="2.8"/>
+    <path d="M92.24 258.24A6 6 0 0 1 83.76 258.24" fill="none" stroke="#34A853" stroke-width="2.8"/>
+    <path d="M83.76 258.24A6 6 0 0 1 83.76 249.76" fill="none" stroke="#FBBC05" stroke-width="2.8"/>
+    <path d="M83.76 249.76A6 6 0 0 1 92.24 249.76" fill="none" stroke="#EA4335" stroke-width="2.8"/>
+    <rect x="88" y="252.8" width="4.6" height="2.4" fill="#4285F4"/>
+    <text x="108" y="258" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#E6EDF7">Continue with Google</text>
+    <text x="330" y="258" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#4E6076">GMAIL</text>
+
+    <!-- divider -->
+    <rect x="64" y="296" width="108" height="1" fill="#1B2637"/>
+    <rect x="238" y="296" width="108" height="1" fill="#1B2637"/>
+    <text x="205" y="300" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#4E6076">or</text>
+
+    <rect x="64" y="312" width="282" height="40" rx="11" fill="none" stroke="#24314A"/>
+    <text x="205" y="337" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="500" fill="#9FB0C7">Continue with email</text>
+
+    <!-- footer note -->
+    <path d="M66 379.5l5 2 5-2v6.5l-5 4-5-4z" fill="none" stroke="#34D399" stroke-width="1.3" stroke-linejoin="round"/>
+    <text x="84" y="387" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#64748B">No credit card, no trial timer</text>
+    <text x="64" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#33445A">4 GiB RAM  /  125% CPU  /  15 GiB DISK</text>
+
+    <!-- arrow -->
+    <path d="M376 284h24" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85"/>
+    <path d="M400 279l8 5-8 5" fill="none" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- RIGHT: discord card -->
+    <rect x="420" y="104" width="340" height="356" rx="16" fill="#0B111C" stroke="#1B2637"/>
+    <rect x="420" y="104" width="340" height="120" rx="16" fill="url(#s1-sheen)"/>
+
+    <rect x="444" y="126" width="30" height="30" rx="9" fill="#5865F2" fill-opacity="0.16" stroke="#5865F2" stroke-opacity="0.7"/>
+    <rect x="453" y="134" width="12" height="9" rx="3.5" fill="none" stroke="#9AA4FF" stroke-width="1.4"/>
+    <circle cx="457" cy="138.5" r="1.1" fill="#9AA4FF"/>
+    <circle cx="461" cy="138.5" r="1.1" fill="#9AA4FF"/>
+    <path d="M456 143l-1.5 4 4-2" fill="#9AA4FF"/>
+
+    <text x="484" y="139" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#E6EDF7">Link Discord</text>
+    <text x="484" y="153" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" fill="#7C8CA1">Unlocks the free Ubuntu sandbox</text>
+
+    <rect x="444" y="176" width="292" height="1" fill="#1B2637"/>
+
+    <text x="444" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.4" fill="#5B6B80">DISCORD ACCOUNT</text>
+    <text x="444" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E6EDF7">@your-handle</text>
+    <rect x="664" y="200" width="72" height="20" rx="10" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="700" y="214" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#6EE7B7">LINKED</text>
+
+    <!-- checklist -->
+    <circle cx="452" cy="250" r="7.5" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.5"/>
+    <path d="M448.5 250l2.5 2.5 4.5-5" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="468" y="253" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" fill="#C3CFE0">Discord account verified</text>
+
+    <circle cx="452" cy="278" r="7.5" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.5"/>
+    <path d="M448.5 278l2.5 2.5 4.5-5" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="468" y="281" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" fill="#C3CFE0">Free server slot reserved</text>
+
+    <circle cx="452" cy="306" r="7.5" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.5"/>
+    <path d="M448.5 306l2.5 2.5 4.5-5" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="468" y="309" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" fill="#C3CFE0">Ubuntu 24.04 image available</text>
+
+    <!-- ready badge -->
+    <rect x="444" y="334" width="292" height="46" rx="12" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.4"/>
+    <circle cx="466" cy="357" r="8" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.6"/>
+    <path d="M462.5 357l2.6 2.6 4.6-5.2" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="482" y="355" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#6EE7B7">Verified and ready to claim</text>
+    <text x="482" y="369" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" fill="#7FA3B8">Your free server is unlocked</text>
+
+    <text x="444" y="412" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="9.5" fill="#5B6B80">Next: open the Apps tab and create your first app.</text>
+    <text x="444" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#33445A">ONE GMAIL ACCOUNT = ONE FREE SANDBOX</text>
+
+    <!-- footer caption -->
+    <text x="400" y="484" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="2" fill="#4C5E76">SIGN IN WITH GMAIL  >  LINK DISCORD  >  CLAIM YOUR VPS</text>
+  </g>
+  <rect x="0.5" y="0.5" width="799" height="499" rx="20" fill="none" stroke="#1B2637"/>
+</svg>
